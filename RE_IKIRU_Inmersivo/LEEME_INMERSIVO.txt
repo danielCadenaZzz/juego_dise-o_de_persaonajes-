@@ -1,0 +1,25 @@
+RE:IKIRU — Susurros bajo la arena / versión 8
+Abre index.html. Si estaba abierto, recarga con Ctrl + F5.
+Configura la clave del candado en el menú antes de jugar. Funciona sin internet; conserva assets junto a los archivos.
+
+CONTROLES
+WASD / flechas: caminar.
+Clic izquierdo sobre el escenario: atacar con Guide equipada.
+Clic derecho sobre el escenario: Corte lunar (6 segundos de recarga).
+Espacio: esquivar. Shift (mantener): correr.
+Q: transformar a Guide. E: interactuar / avanzar diálogo.
+H: ayuda de Guide. R: hallazgos. Esc: pausa.
+También se conservan J (ataque), F (habilidad) y C (esquiva) como alternativas de teclado.
+
+NOVEDADES
+El disco de la estatua emite una luz pulsante antes de activarse y una luz estable después.
+El portal aparece en las ruinas y en el laberinto: E permite cruzar o regresar. Su tamaño se adapta al pasillo.
+Dos palancas físicas, con posiciones distintas al activarse, controlan la reja de las escaleras. Al accionar ambas se oye el mecanismo y la reja se levanta antes de permitir el descenso.
+Los objetivos, avisos y controles reflejan las nuevas acciones.
+El cierre y la última intervención de Guide tienen un tono más íntimo y misterioso, sin mencionar directamente el artbook. Se conserva la instrucción para utilizar la clave en el candado real.
+La clave conserva su revelación progresiva y sonidos breves.
+Las luces y movimientos respetan la preferencia de movimiento reducido.
+
+VERIFICACIÓN
+Pruebas automatizadas superadas: ataque con clic izquierdo, habilidad con clic derecho, esquiva con espacio, sprint, cruce y regreso por el portal, bloqueo de las escaleras y apertura tras las dos palancas, llave final, clave con cero inicial y reinicio.
+No se realizó revisión visual en navegador de esta versión.

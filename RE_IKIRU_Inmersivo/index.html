@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RE:IKIRU — Susurros bajo la arena</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="adventure.css?v=12"></head>
+<body>
+<main id="app">
+
+  <section class="game-shell" aria-label="Aventura de Ikiru">
+    <canvas id="world" width="2022" height="778" tabindex="0" aria-label="Mundo de RE:IKIRU. Camina con WASD o las flechas. Ataca con clic izquierdo. Esquiva con espacio. Interactúa con E."></canvas>
+    <div class="vignette"></div><button id="guide-help" hidden>H · Guide</button><button id="pause-open" hidden aria-label="Abrir menú de pausa">Ⅱ <span>Menú</span></button>
+    <div id="objective" hidden><span id="chapter">01 / EL ENCUENTRO</span><strong id="goal">Acércate a Guide</strong></div>
+    <div id="stamina" hidden aria-label="Resistencia"><span id="stamina-fill"></span></div><div id="action-bar"><button id="sprint" hidden>Shift · Correr</button><button id="skill" hidden>Clic derecho · Corte lunar</button><button id="dash" hidden>Espacio · Esquivar</button><button id="equip-guide" hidden aria-pressed="false">Q · Equipar a Guide</button></div><div id="battle-hud" hidden><span id="hearts"></span><span id="enemy-count"></span></div><div id="toast" hidden></div><div id="prompt" hidden><kbd>E</kbd><span>Hablar con Guide</span></div>
+    <div id="start-screen" class="screen start-screen">
+      <div class="title-copy"><span class="eyebrow">UNA PUERTA AL ARTBOOK</span><h1>RE:<em>IKIRU</em></h1><h2>Susurros bajo la arena</h2><p>No buscas volver a ser quien eras.<br>Buscas descubrir quién puedes ser.</p><button class="primary" id="start" disabled>Preparando el descenso…</button><div class="start-meta">Cartas ocultas · Ruinas · Combate · El descenso</div><button class="text-button" id="settings-open">Configuración y controles</button><p class="menu-credit">Una experiencia de Daniel Alejandro Cadena Saavedra</p></div>
+      <div class="title-stamp">↓<span>UN RECUERDO<br>BAJO LA ARENA</span></div>
+    </div>
+<div id="dialogue" hidden role="region" aria-label="Conversación con Guide"><div class="portrait"><canvas id="dialogue-avatar" width="112" height="112" aria-label="Guide"></canvas></div><div class="dialogue-copy"><span class="small-label">GUIDE <small id="dialogue-subtitle">LA LUZ ENTRE LAS RUINAS</small><span id="dialogue-count"></span></span><p id="dialogue-text" aria-live="polite"></p></div><button id="next" class="next-button">Continuar <kbd>E</kbd></button></div>
+    <div id="ending" class="screen ending" hidden><span class="eyebrow">EL COFRE HA RESPONDIDO</span><h2>La historia continúa<br><em>en tus manos.</em></h2><p>Entre tus manos descansa un recuerdo que la oscuridad no pudo borrar.</p><div class="relic-mark" aria-hidden="true">◆</div><div id="code-display" aria-label="Clave del candado"></div><p id="reveal-status" role="status" aria-live="polite"></p><p class="end-instruction">Lleva esta clave al candado que espera fuera de este mundo.<br>Lo que guarda solo despertará cuando lo abras tú.</p><button class="primary" id="again">Preparar al siguiente visitante</button></div>
+    <div id="load-error" class="screen error" hidden><h2>No se pudieron cargar las ilustraciones</h2><p>Conserva la carpeta «assets» junto a este archivo y vuelve a abrir el juego.</p><button onclick="location.reload()">Reintentar</button></div>
+  </section>
+<div hidden id="story-area">
+    <div id="idle-note"><span class="small-label">RE:IKIRU / EXPERIENCIA INTERACTIVA</span><p>Despierta. Explora las ruinas. Descifra sus ecos.</p></div>
+    
+    <div id="journey-note" hidden><span class="small-label" id="journey-title">ENCUENTRA A GUIDE</span><p id="journey-text">La pequeña luz violeta parece estar esperándote.</p></div>
+  </div>
+
+  <div id="touch-controls" hidden><button id="up" aria-label="Caminar arriba">↑</button><button id="down" aria-label="Caminar abajo">↓</button><button id="attack">Atacar</button><button id="left" aria-label="Caminar a la izquierda">←</button><button id="right" aria-label="Caminar a la derecha">→</button><button id="interact">Interactuar</button></div>
+</main>
+<dialog id="settings"><form id="settings-form"><span class="eyebrow">CONFIGURACIÓN</span><h2>Prepara el descenso.</h2><p>Escribe la misma combinación que tenga el candado físico. Se mostrará únicamente al abrir el cofre.</p><label for="lock-code">Clave del candado</label><input id="lock-code" name="code" type="text" inputmode="numeric" pattern="[0-9]{2,8}" maxlength="8" minlength="2" autocomplete="off" required aria-describedby="code-help"><small id="code-help">De 2 a 8 dígitos. Se conservan los ceros iniciales.</small><div class="settings-audio"><label class="volume-control">Volumen <input id="volume" aria-label="Volumen del juego" type="range" min="0" max="100" value="45"></label><button type="button" id="sound" aria-pressed="false">Música: no</button><button type="button" id="fullscreen">Pantalla completa</button></div><label class="fullscreen-choice"><input id="auto-fullscreen" type="checkbox" checked> Jugar en pantalla completa</label><div class="settings-controls"><h3>Controles</h3><p>WASD / flechas · Caminar<br>Q · Transformar a Guide<br>Clic izquierdo · Atacar<br>Shift · Correr (mantener)<br>Espacio · Esquivar<br>Clic derecho · Corte lunar<br>E · Interactuar / avanzar diálogo<br>R · Hallazgos encontrados<br>H · Pedir ayuda a Guide<br>Esc · Pausa</p></div><p id="storage-note">La configuración se guarda en este navegador.</p><div class="dialog-actions"><button type="button" id="settings-close">Cancelar</button><button type="submit" class="primary">Guardar clave</button></div></form></dialog>
+<dialog id="confirm-restart"><h2>¿Volver al inicio?</h2><p>Se reinicia el recorrido. La clave configurada se conserva.</p><div class="dialog-actions"><button id="keep-playing">Seguir jugando</button><button class="primary" id="confirm-home">Volver al inicio</button></div></dialog>
+<dialog id="pause-menu"><span class="eyebrow">RE:IKIRU / PAUSA</span><h2>El descenso puede esperar.</h2><p id="pause-goal"></p><button id="resume" class="primary">Continuar el viaje</button><button id="pause-options">Configuración</button><button id="journal-open" hidden>Cartas encontradas</button><button id="restart" hidden>Volver al inicio</button></dialog><dialog id="journal"><span class="eyebrow">HUELLAS DEL DESCENSO</span><h2>Recuerdos encontrados</h2><div id="journal-list"></div><button id="journal-close" class="primary">Volver al viaje</button></dialog>
+<dialog id="letter" aria-labelledby="letter-title"><div class="letter-paper"><span id="letter-kicker">CARTA ENCONTRADA</span><h2 id="letter-title"></h2><p id="letter-body"></p><div class="letter-signature"><canvas id="letter-seal" width="64" height="64" aria-hidden="true"></canvas><strong id="letter-author"></strong></div><button id="letter-close">Guardar y continuar <kbd>E</kbd></button></div></dialog><script src="config.js"></script><script src="adventure.js?v=12"></script>
+</body></html>
+
+
+
